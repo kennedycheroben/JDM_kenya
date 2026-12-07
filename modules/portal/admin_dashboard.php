@@ -545,6 +545,9 @@ if (isset($_GET['new_admin']) && $is_link_valid):
             <a href="admin_dashboard.php?tab=gallery" class="btn btn-<?= $tab === 'gallery' ? 'primary' : 'outline-primary' ?>">
                 <i class="bi bi-images"></i> Gallery
             </a>
+            <a href="video-admin" class="btn btn-outline-primary">
+                <i class="bi bi-youtube"></i> Videos
+            </a>
             <a href="admin_dashboard.php?tab=messages" class="btn btn-<?= $tab === 'messages' ? 'primary' : 'outline-primary' ?>">
                 <i class="bi bi-envelope"></i> Messages
                 <?php if ($unreadContactMessages > 0): ?>

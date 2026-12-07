@@ -1,0 +1,10 @@
+<?php
+require_once dirname(__DIR__, 2) . '/core/video_library.php';
+$homeVideos = [];
+try {
+    $homeVideos = $pdo->query('SELECT v.*,c.name category_name FROM videos v JOIN video_categories c ON c.id=v.category_id WHERE v.is_published=1 AND v.is_featured=1 ORDER BY v.published_at DESC,v.id DESC LIMIT 3')->fetchAll();
+    if (!$homeVideos) $homeVideos = $pdo->query('SELECT v.*,c.name category_name FROM videos v JOIN video_categories c ON c.id=v.category_id WHERE v.is_published=1 ORDER BY v.published_at DESC,v.id DESC LIMIT 3')->fetchAll();
+} catch (Throwable $e) { error_log('JDM homepage video section: ' . $e->getMessage()); }
+if ($homeVideos): ?>
+<section class="as-section" style="background:var(--as-bg);color:#fff"><div class="container-fluid"><div class="as-section-header text-center"><span class="as-section-tag">Watch & Grow</span><h2 class="as-section-title">Videos from <span>JDM Kenya</span></h2><p class="as-section-desc mx-auto">Sermons, Bible studies, Quite time, testimonies and ministry moments.</p></div><div class="row g-4"><?php foreach ($homeVideos as $item): ?><div class="col-12 col-sm-6 col-lg-4"><article class="card h-100 border-0 shadow-sm"><a href="<?= BASE_PATH ?>/videos/<?= rawurlencode($item['slug']) ?>"><img src="<?= htmlspecialchars(jdm_video_thumbnail($item['youtube_id']), ENT_QUOTES, 'UTF-8') ?>" alt="Video thumbnail: <?= escape($item['title']) ?>" loading="lazy" onerror="this.onerror=null;this.src='<?= BASE_PATH ?>/images/jdm_logo.png'" style="width:100%;aspect-ratio:16/9;object-fit:cover"></a><div class="card-body"><span class="small text-primary"><?= escape($item['category_name']) ?></span><h3 class="h5 mt-2"><a class="text-decoration-none" href="<?= BASE_PATH ?>/videos/<?= rawurlencode($item['slug']) ?>"><?= escape($item['title']) ?></a></h3><?php if (!empty($item['description'])): ?><p class="text-muted"><?= escape(mb_strimwidth(trim(strip_tags((string)$item['description'])),0,130,'…','UTF-8')) ?></p><?php endif; ?></div></article></div><?php endforeach; ?></div><div class="text-center mt-4"><a class="as-btn-primary" href="<?= BASE_PATH ?>/videos">View all videos</a></div></div></section>
+<?php endif; ?>

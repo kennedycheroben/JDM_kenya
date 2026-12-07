@@ -41,6 +41,7 @@ function navActive($page) {
                 <li><a href="about.php" class="<?= navActive('about.php') ?>">About</a></li>
                 <li><a href="activities.php" class="<?= navActive('activities.php') ?>">Events</a></li>
                 <li><a href="resources.php" class="<?= navActive('resources.php') ?>">Resources</a></li>
+                <li><a href="videos" class="<?= navActive('videos.php') ?>">Videos</a></li>
                 <li><a href="contact.php" class="<?= navActive('contact.php') ?>">Contact</a></li>
                 <?php if ($userRole === 'admin' || $userRole === 'super_admin'): ?>
                     <li><a href="admin_dashboard.php" class="btn btn-warning btn-sm px-3">Dashboard</a></li>
@@ -61,6 +62,7 @@ function navActive($page) {
     <a href="about.php" class="<?= navActive('about.php') ?>">About</a>
     <a href="activities.php" class="<?= navActive('activities.php') ?>">Events</a>
     <a href="resources.php" class="<?= navActive('resources.php') ?>">Resources</a>
+    <a href="videos">Videos</a>
     <a href="contact.php" class="<?= navActive('contact.php') ?>">Contact</a>
     <?php if ($userRole === 'admin' || $userRole === 'super_admin'): ?>
         <a href="admin_dashboard.php" class="btn btn-warning btn-sm px-3">Dashboard</a>
@@ -218,6 +220,8 @@ function navActive($page) {
         </div>
       </div>
     </section>
+
+    <?php include __DIR__ . '/video_home_section.php'; ?>
 
     <section class="as-contact-section" style="background: linear-gradient(135deg, var(--as-primary), var(--as-secondary)); color: #fff;">
       <div class="as-contact-inner">
