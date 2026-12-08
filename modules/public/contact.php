@@ -19,8 +19,8 @@ function navActive($page) {
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Poppins:wght@400;500;600;700&family=Raleway:wght@500;700&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.5/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/style.css">
-    <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/animated-scroll.css">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/style.css?v=<?= filemtime(dirname(dirname(__DIR__)) . '/assets/css/style.css') ?>">
+    <link rel="stylesheet" href="<?= BASE_PATH ?>/assets/css/animated-scroll.css?v=<?= filemtime(dirname(dirname(__DIR__)) . '/assets/css/animated-scroll.css') ?>">
     <link rel="icon" type="image/png" href="<?= BASE_PATH ?>/images/jdm_logo.png">
 </head>
 <body>
@@ -75,7 +75,7 @@ function navActive($page) {
 <div id="smooth-content">
 
 <!-- Hero Banner with Background -->
-<section class="page-hero" style="background: linear-gradient(135deg, rgba(16,42,84,0.85) 0%, rgba(18,35,65,0.75) 100%), url('<?= BASE_PATH ?>/images/african-welcome.jpg') center/cover no-repeat scroll; height: 40vh;">
+<section class="page-hero" style="background: linear-gradient(135deg, rgba(16,42,84,0.85) 0%, rgba(18,35,65,0.75) 100%), url('<?= BASE_PATH ?>/images/african-welcome.jpg') center/cover no-repeat scroll; min-height: 40vh; height: auto;">
     <div class="container h-100 d-flex align-items-center justify-content-center">
         <div class="text-center text-white">
             <h1 class="display-4 fw-bold mb-2" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Contact Us</h1>

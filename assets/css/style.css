@@ -132,9 +132,17 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
   width: 100%;
   height: 3px;
-  background-color: #ffffff;
+  background-color: var(--nav-color, #162447);
   margin: 5px 0;
   transition: 0.4s ease;
+}
+
+.hero-header .hamburger .bar,
+.hero-header .hamburger::before,
+.hero-header .hamburger::after,
+.hamburger.is-active::before,
+.hamburger.is-active::after {
+  background-color: #ffffff;
 }
 
 .hamburger .bar {
@@ -333,8 +341,9 @@ h1, h2, h3, h4, h5, h6 {
     background-color: #0f3460;
   }
   .page-hero {
-    margin-top: -70px;
-    padding-top: 70px;
+    padding-top: 84px;
+    padding-bottom: 32px;
+    min-height: 240px;
   }
   .hero-landing {
     margin-top: -70px;
@@ -751,17 +760,21 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: -80px;
-  padding-top: 80px;
+  padding-top: 120px;
+  padding-bottom: 44px;
+  min-height: 300px;
+  height: auto;
 }
 
 .page-hero h1 {
   font-size: clamp(2rem, 5vw, 3rem);
   line-height: 1.2;
+  color: #ffffff;
 }
 
 .page-hero .lead {
   font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* ── Auth pages: Glassmorphism design ── */

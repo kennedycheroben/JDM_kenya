@@ -198,7 +198,9 @@ document.querySelectorAll('.as-stat').forEach((stat) => {
 });
 
 /* ========== ANIMATED COUNTER ========== */
-document.querySelectorAll('.as-stat-number').forEach((counter) => {
+function animateStatCounter(counter) {
+  if (counter.dataset.animated === '1') return;
+  counter.dataset.animated = '1';
   const target = parseInt(counter.getAttribute('data-target'), 10) || 0;
   const countProxy = { value: 0 };
 
@@ -206,12 +208,6 @@ document.querySelectorAll('.as-stat-number').forEach((counter) => {
     value: target,
     duration: 2,
     ease: 'power2.out',
-    scrollTrigger: {
-      trigger: counter,
-      start: 'top 90%',
-      scroller: asWrapper || window,
-      once: true,
-    },
     onUpdate: () => {
       counter.textContent = Math.round(countProxy.value);
     },
@@ -219,7 +215,27 @@ document.querySelectorAll('.as-stat-number').forEach((counter) => {
       counter.textContent = target;
     },
   });
-});
+}
+
+const statCounters = document.querySelectorAll('.as-stat-number');
+if (statCounters.length) {
+  if ('IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            animateStatCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    statCounters.forEach((counter) => counterObserver.observe(counter));
+  } else {
+    statCounters.forEach((counter) => animateStatCounter(counter));
+  }
+}
 
 /* Service cards (legacy single-card support) */
 document.querySelectorAll('.as-service-card:not(.as-grid-4 .as-service-card)').forEach((card, i) => {

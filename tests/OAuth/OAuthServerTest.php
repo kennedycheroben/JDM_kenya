@@ -42,9 +42,21 @@ final class OAuthServerTest extends TestCase
         $statement = $this->pdo->prepare('INSERT INTO oauth_clients (id, name, secret_hash, redirect_uri, is_confidential, revoked_at) VALUES (?, ?, ?, ?, 1, NULL)');
         $statement->execute(['gacio-client', 'Gacio Sports', password_hash('client-secret', PASSWORD_DEFAULT), 'https://gacio.test/auth/jdm/callback']);
 
-        $key = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);
+        $opensslConfig = ['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA];
+        $key = openssl_pkey_new($opensslConfig);
+        if ($key === false && DIRECTORY_SEPARATOR === '\\') {
+            foreach (['C:/xampp/apache/conf/openssl.cnf', 'C:/xampp/php/extras/ssl/openssl.cnf'] as $candidate) {
+                if (is_file($candidate)) {
+                    $opensslConfig['config'] = $candidate;
+                    $key = openssl_pkey_new($opensslConfig);
+                    if ($key !== false) {
+                        break;
+                    }
+                }
+            }
+        }
         self::assertNotFalse($key);
-        self::assertTrue(openssl_pkey_export($key, $privatePem));
+        self::assertTrue(openssl_pkey_export($key, $privatePem, null, $opensslConfig));
         $details = openssl_pkey_get_details($key);
         self::assertIsArray($details);
         $this->privateKeyPath = tempnam(sys_get_temp_dir(), 'jdm-oauth-private-');
