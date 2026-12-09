@@ -107,7 +107,7 @@ function navActive($page) {
                             <div class="card-body text-center">
                                 <i class="bi bi-envelope-fill fs-1 text-primary mb-3"></i>
                                 <h5 class="card-title">Email Us</h5>
-                                <p class="card-text">jesusdisciplemovementk@gmail.com<br>support@jdmkenya.com</p>
+                                <p class="card-text"><a style="color: inherit;" href="mailto:jesusdisciplemovementk@gmail.com">jesusdisciplemovementk@gmail.com</a></p>
                             </div>
                         </div>
                     </div>

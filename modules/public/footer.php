@@ -46,9 +46,9 @@
                     <h5>Get In Touch</h5>
                     <div class="footer-contact">
                         <p><i class="bi bi-geo-alt"></i> Nairobi, Kenya</p>
-                        <p><i class="bi bi-envelope"></i> Email: jesusdisciplemovementk@gmail.com</p>
+                        <p><i class="bi bi-envelope"></i> <a style="color: white;" href="mailto:jesusdisciplemovementk@gmail.com">jesusdisciplemovementk@gmail.com</a></p>
                         <p><i class="bi bi-phone"></i> 0792 697 855</p>
-                        <p><i class="bi bi-globe"></i> jdmkenya.com</p>
+                        <p><i class="bi bi-globe"></i><a style="color: white;" href="https://jdmkenya.com" target="_blank" rel="noopener noreferrer">jdmkenya.com</a></p>
                     </div>
                 </div>
             </div>
